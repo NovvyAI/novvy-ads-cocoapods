@@ -16,13 +16,18 @@ CocoaPods will reject one if you add it.
 
 ### NovvyAds only
 
+Version 1.3.0 covers the core SDK only. Use the following URL once the
+[v1.3.0 release](https://github.com/NovvyAI/novvy-ads-cocoapods/releases/tag/v1.3.0) is available.
+
 ```ruby
 target 'YourApp' do
-  pod 'NovvyAds', :podspec => 'https://raw.githubusercontent.com/NovvyAI/novvy-ads-cocoapods/v1.2.4/NovvyAds.podspec'
+  pod 'NovvyAds', :podspec => 'https://raw.githubusercontent.com/NovvyAI/novvy-ads-cocoapods/v1.3.0/NovvyAds.podspec'
 end
 ```
 
 ### With AdMob mediation
+
+For AdMob, keep the published pair below. The 1.2.3.0 adapter requires NovvyAds 1.2.3.
 
 ```ruby
 target 'YourApp' do
@@ -34,8 +39,8 @@ target 'YourApp' do
   # The symptom of getting this wrong is not a build error; it is a silent no-fill.
   use_frameworks! :linkage => :static
 
-  pod 'NovvyAds',      :podspec => 'https://raw.githubusercontent.com/NovvyAI/novvy-ads-cocoapods/v1.2.4/NovvyAds.podspec'
-  pod 'NovvyAdsAdMob', :podspec => 'https://raw.githubusercontent.com/NovvyAI/novvy-ads-cocoapods/admob-v1.2.4.0/NovvyAdsAdMob.podspec'
+  pod 'NovvyAds',      :podspec => 'https://raw.githubusercontent.com/NovvyAI/novvy-ads-cocoapods/v1.2.3/NovvyAds.podspec'
+  pod 'NovvyAdsAdMob', :podspec => 'https://raw.githubusercontent.com/NovvyAI/novvy-ads-cocoapods/admob-v1.2.3.0/NovvyAdsAdMob.podspec'
 end
 ```
 
@@ -46,22 +51,22 @@ The two tags have to be a matching pair (see Versioning below). They will not si
 the adapter pins the exact core version it was built against, so a mismatched pair fails during
 `pod install` rather than at runtime.
 
-Then run:
+For a new installation, run the following command after adding the appropriate example to your Podfile.
 
 ```bash
 pod install
 ```
 
-To move to a new version, edit the URLs and run `pod update NovvyAds NovvyAdsAdMob`. A plain
-`pod install` will keep resolving to whatever `Podfile.lock` already records. Note that
-`pod outdated` does not report updates for pods installed this way — watch the releases page.
+To upgrade the core SDK alone, change its URL and run `pod update NovvyAds`.
+For AdMob integrations, update both URLs to a matching pair and run
+`pod update NovvyAds NovvyAdsAdMob`. Check the [releases page](https://github.com/NovvyAI/novvy-ads-cocoapods/releases) for available versions.
 
 ## Versioning
 
 `NovvyAds` uses three segments. `NovvyAdsAdMob` appends a fourth:
 
 ```text
-NovvyAdsAdMob 1.2.4.0
+NovvyAdsAdMob 1.2.3.0
               └───┘ └ adapter revision
                 └ the NovvyAds version this adapter is built against
 ```
@@ -70,9 +75,8 @@ This is the shape AdMob mediation adapters conventionally ship in, and the same 
 NovvyAdMobAdapter uses. It means the version number alone tells you which core an adapter pairs
 with, and an adapter-only fix does not have to move the SDK's version number.
 
-The core version moving resets the revision to `0`; an adapter-only change bumps it. Because the
-dependency is an exact pin, every `NovvyAds` release gets a matching adapter release even when no
-adapter code changed.
+The adapter revision starts at `0` for each supported core version and increases for adapter-only
+updates. A core SDK release can ship independently of the adapter.
 
 | NovvyAds tag | NovvyAdsAdMob tag | why |
 | --- | --- | --- |
@@ -82,7 +86,7 @@ adapter code changed.
 | `v1.2.0` | `admob-v1.2.0.0` | 1.2.0 ships |
 | `v1.2.0` | `admob-v1.2.0.1` | adapter fix on the released core |
 | `v1.2.3` | `admob-v1.2.3.0` | matching pair for core 1.2.3; revision resets |
-| `v1.2.4` | `admob-v1.2.4.0` | matching pair for core 1.2.4; revision resets |
+| `v1.3.0` | — | Core SDK only, no matching AdMob adapter |
 
 ## License
 
