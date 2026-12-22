@@ -16,12 +16,12 @@ CocoaPods will reject one if you add it.
 
 ### NovvyAds only
 
-Version 1.3.0 covers the core SDK only. Use the following URL once the
-[v1.3.0 release](https://github.com/NovvyAI/novvy-ads-cocoapods/releases/tag/v1.3.0) is available.
+Version 1.3.1 covers the core SDK only. Use the following URL once the
+[v1.3.1 release](https://github.com/NovvyAI/novvy-ads-cocoapods/releases/tag/v1.3.1) is available.
 
 ```ruby
 target 'YourApp' do
-  pod 'NovvyAds', :podspec => 'https://raw.githubusercontent.com/NovvyAI/novvy-ads-cocoapods/v1.3.0/NovvyAds.podspec'
+  pod 'NovvyAds', :podspec => 'https://raw.githubusercontent.com/NovvyAI/novvy-ads-cocoapods/v1.3.1/NovvyAds.podspec'
 end
 ```
 
@@ -87,6 +87,7 @@ updates. A core SDK release can ship independently of the adapter.
 | `v1.2.0` | `admob-v1.2.0.1` | adapter fix on the released core |
 | `v1.2.3` | `admob-v1.2.3.0` | matching pair for core 1.2.3; revision resets |
 | `v1.3.0` | — | Core SDK only, no matching AdMob adapter |
+| `v1.3.1` | — | Core SDK only, no matching AdMob adapter |
 
 ## License
 
